@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OZMO Product Showcase — OZMO Innovations</title>
+  <link rel="icon" href="assets/logo/ozmo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/presentation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="presentation-body">
+  <div id="page-gate-loader" class="page-loader">
+    <div class="page-loader-spinner"></div>
+    <p class="page-loader-text">Loading OZMO Product showcase...</p>
+  </div>
+
+  <header class="presentation-topbar">
+    <div class="brand-lockup">
+      <img src="assets/logo/ozmo-logo.jpg" alt="OZMO Innovations" class="brand-mark">
+      <div class="brand-name">
+        <span class="brand-title">OZMO Innovations <span class="brand-dot"></span></span>
+        <span class="brand-subtitle">Proprietary Product</span>
+      </div>
+    </div>
+    <div class="presentation-controls">
+      <a id="prod-back-link" href="staff.html?section=products" class="btn btn-secondary btn-sm">
+        <i data-lucide="arrow-left"></i> Back to Products
+      </a>
+    </div>
+  </header>
+
+  <main id="product-details-root" class="presentation-stage"></main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="js/env.js"></script>
+  <script type="module">
+    import { refreshIcons } from './js/components.js';
+    import { initProductDetailsPage } from './js/product-details.js';
+    refreshIcons();
+    initProductDetailsPage();
+  </script>
+</body>
+</html>

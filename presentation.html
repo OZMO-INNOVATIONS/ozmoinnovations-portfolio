@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Presentation — OZMO Innovations</title>
+  <link rel="icon" href="assets/logo/ozmo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/presentation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="presentation-body">
+  <div id="page-gate-loader" class="page-loader">
+    <div class="page-loader-spinner"></div>
+    <p class="page-loader-text">Preparing customer presentation...</p>
+  </div>
+
+  <header class="presentation-topbar">
+    <div class="brand-lockup">
+      <img src="assets/logo/ozmo-logo.jpg" alt="OZMO Innovations" class="brand-mark">
+      <div class="brand-name">
+        <span class="brand-title">OZMO Innovations <span class="brand-dot"></span></span>
+        <span class="brand-subtitle">Client Showcase</span>
+      </div>
+    </div>
+
+    <div class="presentation-controls">
+      <span class="presentation-counter" id="pres-counter">1 / 1</span>
+      <button type="button" class="btn btn-secondary btn-sm" id="pres-copy-btn" title="Copy presentation link">
+        <i data-lucide="link"></i> Share
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" id="pres-fullscreen-btn" title="Toggle Fullscreen (F)">
+        <i data-lucide="maximize-2"></i> Fullscreen
+      </button>
+      <a href="staff.html" id="pres-exit-btn" class="btn btn-ghost btn-sm">
+        <i data-lucide="x"></i> Exit
+      </a>
+    </div>
+  </header>
+
+  <main id="presentation-stage" class="presentation-stage"></main>
+
+  <nav class="presentation-dock" aria-label="Presentation Slide Navigation">
+    <button type="button" class="btn btn-ghost btn-sm" id="pres-prev-btn">
+      <i data-lucide="arrow-left"></i> Previous
+    </button>
+    <span class="presentation-kbd">← / → Navigate · F Fullscreen</span>
+    <button type="button" class="btn btn-ghost btn-sm" id="pres-next-btn">
+      Next <i data-lucide="arrow-right"></i>
+    </button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="js/env.js"></script>
+  <script type="module">
+    import { refreshIcons } from './js/components.js';
+    import { initPresentationMode } from './js/presentation.js';
+    refreshIcons();
+    initPresentationMode();
+  </script>
+</body>
+</html>

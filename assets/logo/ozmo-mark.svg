@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="OZMO Innovations">
+  <circle cx="64" cy="64" r="56" stroke="#141414" stroke-width="6.5" fill="#FFFFFF"/>
+  <path d="M51 39H71M61 39V87M51 87H71" stroke="#141414" stroke-width="7.5" stroke-linecap="square"/>
+  <circle cx="84" cy="83" r="6" fill="#141414"/>
+</svg>

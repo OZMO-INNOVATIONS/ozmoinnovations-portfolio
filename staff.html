@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Portfolio Library — OZMO Innovations</title>
+  <link rel="icon" href="assets/logo/ozmo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="page-gate-loader" class="page-loader">
+    <div class="page-loader-spinner"></div>
+    <p class="page-loader-text">Loading OZMO Sales Portfolio...</p>
+  </div>
+
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="app-sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="staff.html" class="brand-lockup">
+          <img src="assets/logo/ozmo-logo.jpg" alt="OZMO" class="brand-mark">
+          <div class="brand-name">
+            <span class="brand-title">OZMO <span class="brand-dot"></span></span>
+            <span class="brand-subtitle">Sales Portal</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Staff Navigation">
+        <div>
+          <div class="nav-section-label">Discovery</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item active" data-staff-nav="dashboard">
+              <span class="nav-item-left"><i data-lucide="sparkles"></i> Dashboard</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="all">
+              <span class="nav-item-left"><i data-lucide="layout-grid"></i> All Projects</span>
+              <span class="nav-indicator"></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Categories</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Website Development">
+              <span class="nav-item-left"><i data-lucide="globe"></i> Websites</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Web Application">
+              <span class="nav-item-left"><i data-lucide="app-window"></i> Web Applications</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Mobile Application">
+              <span class="nav-item-left"><i data-lucide="smartphone"></i> Mobile Applications</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Shopify / E-commerce">
+              <span class="nav-item-left"><i data-lucide="shopping-bag"></i> Shopify</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Digital Marketing">
+              <span class="nav-item-left"><i data-lucide="megaphone"></i> Digital Marketing</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="AI Automation">
+              <span class="nav-item-left"><i data-lucide="bot"></i> AI Automation</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Custom Software">
+              <span class="nav-item-left"><i data-lucide="code-2"></i> Custom Software</span>
+              <span class="nav-indicator"></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Industry Verticals</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Restaurant & Food">
+              <span class="nav-item-left"><i data-lucide="utensils"></i> Restaurant &amp; Food</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Boutique & Fashion">
+              <span class="nav-item-left"><i data-lucide="shirt"></i> Boutique &amp; Fashion</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="School & Education">
+              <span class="nav-item-left"><i data-lucide="graduation-cap"></i> School &amp; Education</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Builders & Real Estate">
+              <span class="nav-item-left"><i data-lucide="building-2"></i> Builders &amp; Real Estate</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Hospital & Healthcare">
+              <span class="nav-item-left"><i data-lucide="heart-pulse"></i> Hospital &amp; Healthcare</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="projects" data-category="Gym & Fitness">
+              <span class="nav-item-left"><i data-lucide="dumbbell"></i> Gym &amp; Fitness</span>
+              <span class="nav-indicator"></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">OZMO Offerings</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-staff-nav="services">
+              <span class="nav-item-left"><i data-lucide="layers"></i> Services</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-staff-nav="products">
+              <span class="nav-item-left"><i data-lucide="cpu"></i> OZMO Products</span>
+              <span class="nav-indicator"></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="sidebar-user-avatar">BD</div>
+          <div class="user-meta">
+            <div class="user-name truncate" id="sidebar-user-name">Sales Executive</div>
+            <div class="user-role" id="sidebar-user-role">Sales / BDE</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="logout-btn" style="justify-content:flex-start;">
+          <i data-lucide="log-out"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation">
+            <i data-lucide="menu" style="width:18px;height:18px;"></i>
+          </button>
+          <h1 class="page-heading truncate" id="page-heading">Sales Discovery</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="admin.html" id="staff-admin-return" class="btn btn-secondary btn-sm hidden">
+            <i data-lucide="shield"></i> Admin Console
+          </a>
+          <a href="presentation.html" class="btn btn-primary btn-sm">
+            <i data-lucide="presentation"></i> Presentation Mode
+          </a>
+        </div>
+      </header>
+
+      <main class="content-container" id="staff-view-root"></main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="js/env.js"></script>
+  <script type="module">
+    import { refreshIcons } from './js/components.js';
+    import { initStaffApp } from './js/staff.js';
+    refreshIcons();
+    initStaffApp();
+  </script>
+</body>
+</html>

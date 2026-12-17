@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — OZMO Innovations Sales Portfolio</title>
+  <link rel="icon" href="assets/logo/ozmo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-showcase">
+      <div class="brand-lockup" style="position:relative;z-index:1;">
+        <img src="assets/logo/ozmo-logo.jpg" alt="OZMO Innovations" class="brand-mark">
+        <div class="brand-name">
+          <span class="brand-title">OZMO Innovations <span class="brand-dot"></span></span>
+          <span class="brand-subtitle">Sales & Portfolio Platform</span>
+        </div>
+      </div>
+
+      <div class="auth-showcase-inner">
+        <div class="auth-kicker">
+          <span class="auth-kicker-dot"></span>
+          <span>Enterprise Sales & Showcase Workspace</span>
+        </div>
+        <h1 class="auth-headline">Present OZMO’s engineering craft with clarity.</h1>
+        <p class="auth-subcopy">
+          A centralised portfolio, live demo launcher, and distraction-free presentation system built for OZMO Innovations’ Admin, BDE, and Sales teams.
+        </p>
+
+        <div class="auth-pillars">
+          <div class="auth-pillar-card">
+            <div class="auth-pillar-icon"><i data-lucide="presentation" style="width:16px;height:16px;"></i></div>
+            <div class="auth-pillar-title">Client Presentation</div>
+            <p class="auth-pillar-desc">Full-screen agency showcase mode for live sales meetings.</p>
+          </div>
+          <div class="auth-pillar-card">
+            <div class="auth-pillar-icon"><i data-lucide="layers" style="width:16px;height:16px;"></i></div>
+            <div class="auth-pillar-title">Service Discovery</div>
+            <p class="auth-pillar-desc">Mapped services, case studies, and proprietary products.</p>
+          </div>
+          <div class="auth-pillar-card">
+            <div class="auth-pillar-icon"><i data-lucide="shield-check" style="width:16px;height:16px;"></i></div>
+            <div class="auth-pillar-title">Role-Enforced RLS</div>
+            <p class="auth-pillar-desc">Backed by Supabase Auth, Storage, and PostgreSQL RLS.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative;z-index:1;font-size:0.75rem;color:var(--color-text-secondary);">
+        OZMO Innovations · Internal Sales & Executive Portal
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <div class="brand-lockup">
+            <img src="assets/logo/ozmo-logo.jpg" alt="OZMO Innovations" class="brand-mark">
+            <div class="brand-name">
+              <span class="brand-title">OZMO Innovations <span class="brand-dot"></span></span>
+              <span class="brand-subtitle">Workspace Access</span>
+            </div>
+          </div>
+          <h2 class="auth-card-title">Sign in to your account</h2>
+          <p class="auth-card-subtitle">Authorized Admin and BDE / Sales staff credentials required.</p>
+        </div>
+
+        <div id="supabase-config-banner" class="config-banner hidden" style="margin-bottom:16px;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <i data-lucide="sparkles" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
+            <div>
+              <strong>UI Design Preview Ready:</strong> Supabase credentials in <code>js/env.js</code> are not added yet. Preview the complete design &amp; flows below, or connect Supabase anytime.
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;width:100%;">
+            <a href="admin.html?previewRole=admin" class="btn btn-primary btn-sm">
+              <i data-lucide="shield"></i> Preview Admin Portal
+            </a>
+            <a href="staff.html?previewRole=staff" class="btn btn-accent btn-sm">
+              <i data-lucide="layout-grid"></i> Preview Staff / BDE Portal
+            </a>
+            <a href="presentation.html?id=proj-ama-garage&previewRole=staff" class="btn btn-secondary btn-sm">
+              <i data-lucide="presentation"></i> Presentation Mode
+            </a>
+          </div>
+        </div>
+
+        <div id="auth-alert-box" class="hidden" style="margin-bottom:16px;"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Work Email</label>
+            <input type="email" id="login-email" class="form-control" autocomplete="email" placeholder="name@ozmoinnovations.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="password-field-wrap">
+              <input type="password" id="login-password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="button" class="password-toggle-btn" id="toggle-password-btn" aria-label="Show or hide password">
+                <i data-lucide="eye" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-meta-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" checked>
+              <span>Remember session</span>
+            </label>
+            <button type="button" class="text-link-btn" id="forgot-password-btn">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit-btn" id="login-submit-btn">
+            <span>Sign In</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- Forgot Password Form -->
+        <form id="forgot-form" class="auth-form hidden" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="forgot-email">Account Email</label>
+            <input type="email" id="forgot-email" class="form-control" placeholder="name@ozmoinnovations.com" required>
+            <span class="form-hint">We will send a secure Supabase password recovery link.</span>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit-btn" id="forgot-submit-btn">Send Reset Link</button>
+          <button type="button" class="btn btn-ghost" id="back-to-login-btn">Back to sign in</button>
+        </form>
+
+        <!-- Password Recovery Completion Form -->
+        <form id="recovery-form" class="auth-form hidden" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="recovery-password">New Password</label>
+            <input type="password" id="recovery-password" class="form-control" minlength="8" placeholder="Minimum 8 characters" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="recovery-password-confirm">Confirm New Password</label>
+            <input type="password" id="recovery-password-confirm" class="form-control" minlength="8" placeholder="Repeat new password" required>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit-btn" id="recovery-submit-btn">Set New Password</button>
+        </form>
+
+        <div class="auth-footer-note">
+          Protected by Supabase Authentication &amp; Row Level Security
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="js/env.js"></script>
+  <script type="module">
+    import { refreshIcons } from './js/components.js';
+    import { initLoginPage } from './js/auth.js';
+    refreshIcons();
+    initLoginPage();
+  </script>
+</body>
+</html>

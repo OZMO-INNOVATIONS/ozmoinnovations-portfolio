@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — OZMO Innovations</title>
+  <link rel="icon" href="assets/logo/ozmo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="page-gate-loader" class="page-loader">
+    <div class="page-loader-spinner"></div>
+    <p class="page-loader-text">Verifying Administrator access...</p>
+  </div>
+
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="app-sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <a href="admin.html" class="brand-lockup">
+          <img src="assets/logo/ozmo-logo.jpg" alt="OZMO" class="brand-mark">
+          <div class="brand-name">
+            <span class="brand-title">OZMO <span class="brand-dot"></span></span>
+            <span class="brand-subtitle">Admin Console</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <div>
+          <div class="nav-section-label">Overview</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item active" data-view="dashboard">
+              <span class="nav-item-left"><i data-lucide="layout-dashboard"></i> Dashboard</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-view="analytics">
+              <span class="nav-item-left"><i data-lucide="bar-chart-3"></i> Activity &amp; Analytics</span>
+              <span class="nav-indicator"></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Portfolio</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-view="projects">
+              <span class="nav-item-left"><i data-lucide="folder-kanban"></i> Projects</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-view="add-project">
+              <span class="nav-item-left"><i data-lucide="plus-circle"></i> Add New Project</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-view="services">
+              <span class="nav-item-left"><i data-lucide="layers"></i> Services</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-view="products">
+              <span class="nav-item-left"><i data-lucide="cpu"></i> Products</span>
+              <span class="nav-indicator"></span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Administration</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-view="staff">
+              <span class="nav-item-left"><i data-lucide="users"></i> Staff Management</span>
+              <span class="nav-indicator"></span>
+            </button>
+            <button type="button" class="nav-item" data-view="settings">
+              <span class="nav-item-left"><i data-lucide="settings"></i> Settings</span>
+              <span class="nav-indicator"></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" id="sidebar-user-avatar">OZ</div>
+          <div class="user-meta">
+            <div class="user-name truncate" id="sidebar-user-name">Administrator</div>
+            <div class="user-role" id="sidebar-user-role">Admin</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="logout-btn" style="justify-content:flex-start;">
+          <i data-lucide="log-out"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation">
+            <i data-lucide="menu" style="width:18px;height:18px;"></i>
+          </button>
+          <h1 class="page-heading truncate" id="page-heading">Admin Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="staff.html" class="btn btn-secondary btn-sm"><i data-lucide="presentation"></i> Sales Library</a>
+          <button type="button" class="btn btn-primary btn-sm" id="quick-add-project-btn">
+            <i data-lucide="plus"></i> New Project
+          </button>
+        </div>
+      </header>
+
+      <main class="content-container" id="admin-view-root"></main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="js/env.js"></script>
+  <script type="module">
+    import { refreshIcons } from './js/components.js';
+    import { initAdminApp } from './js/admin.js';
+    refreshIcons();
+    initAdminApp();
+  </script>
+</body>
+</html>
