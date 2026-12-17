@@ -3,7 +3,7 @@
 // ==========================================================================
 
 import { requireAuth, isAdminRole } from './permissions.js';
-import { fetchProjectById } from './projects.js';
+import { fetchPresentationSequence, fetchProjectById } from './projects.js';
 import { logActivity, logProjectView } from './analytics.js';
 import {
   escapeHtml,
@@ -37,7 +37,15 @@ export async function initProjectDetailsPage() {
   }
 
   try {
-    const project = await fetchProjectById(projectId);
+    const adminUser = isAdminRole(profile);
+    const [project, sequence] = await Promise.all([
+      fetchProjectById(projectId),
+      fetchPresentationSequence({ includeDrafts: adminUser }),
+    ]);
+
+    const seqIdx = sequence.findIndex((s) => s.id === project.id);
+    const prevProj = seqIdx > 0 ? sequence[seqIdx - 1] : null;
+    const nextProj = seqIdx >= 0 && seqIdx < sequence.length - 1 ? sequence[seqIdx + 1] : null;
 
     // Log view & activity
     logProjectView({ projectId: project.id, viewMode: 'details' });
@@ -117,6 +125,13 @@ export async function initProjectDetailsPage() {
             <button type="button" class="btn btn-secondary" id="copy-share-btn" title="Copy presentation link">
               <i data-lucide="link"></i> Copy Share Link
             </button>
+            ${
+              project.website_demo_url
+                ? `<button type="button" class="btn btn-secondary" id="copy-demo-btn" title="Copy live demo URL">
+                     <i data-lucide="copy"></i> Copy Demo URL
+                   </button>`
+                : ''
+            }
             ${
               isAdminRole(profile)
                 ? `<a href="admin.html?editProject=${project.id}" class="btn btn-secondary"><i data-lucide="pencil"></i> Edit</a>`
@@ -210,9 +225,35 @@ export async function initProjectDetailsPage() {
           </div>
         </aside>
       </div>
+
+      ${
+        prevProj || nextProj
+          ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-lg);">
+               ${
+                 prevProj
+                   ? `<a href="project-details.html?id=${prevProj.id}" class="btn btn-secondary btn-sm"><i data-lucide="arrow-left"></i> ${escapeHtml(prevProj.title)}</a>`
+                   : '<span></span>'
+               }
+               ${
+                 nextProj
+                   ? `<a href="project-details.html?id=${nextProj.id}" class="btn btn-secondary btn-sm">${escapeHtml(nextProj.title)} <i data-lucide="arrow-right"></i></a>`
+                   : '<span></span>'
+               }
+             </div>`
+          : ''
+      }
     `;
 
     refreshIcons();
+
+    document.getElementById('copy-demo-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(project.website_demo_url);
+        showToast({ title: 'Live Demo URL copied', message: project.website_demo_url, type: 'success' });
+      } catch {
+        showToast({ title: 'Demo URL', message: project.website_demo_url, type: 'info' });
+      }
+    });
 
     root.querySelectorAll('[data-demo-btn]').forEach((el) => {
       el.addEventListener('click', () => {

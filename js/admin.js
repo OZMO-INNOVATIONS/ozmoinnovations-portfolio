@@ -61,6 +61,7 @@ import {
   removeProductImage,
   saveProduct,
 } from './products.js';
+import { bindGlobalCommandPalette } from './command-palette.js';
 
 let currentUser = null;
 let currentProfile = null;
@@ -111,6 +112,7 @@ export async function initAdminApp() {
 
   bindMobileSidebar();
   hydrateSidebarProfile();
+  bindGlobalCommandPalette({ isAdmin: true });
 
   document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
     btn.addEventListener('click', () => {

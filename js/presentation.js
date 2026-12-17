@@ -24,6 +24,20 @@ export async function initPresentationMode() {
 
   sequence = await fetchPresentationSequence({ includeDrafts: isAdmin });
 
+  const selectEl = document.getElementById('pres-project-select');
+  if (selectEl && sequence.length) {
+    selectEl.innerHTML = sequence
+      .map((s) => `<option value="${s.id}">${escapeHtml(s.title)} (${escapeHtml(s.category)})</option>`)
+      .join('');
+    selectEl.addEventListener('change', async (e) => {
+      const targetId = e.target.value;
+      if (!targetId) return;
+      window.history.replaceState({}, '', `${window.location.pathname}?id=${targetId}`);
+      await loadSlide(targetId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get('id') || sequence[0]?.id;
 
@@ -108,6 +122,8 @@ async function loadSlide(projectId) {
     });
 
     const idx = sequence.findIndex((s) => s.id === project.id);
+    const selectEl = document.getElementById('pres-project-select');
+    if (selectEl) selectEl.value = project.id;
     const counter = document.getElementById('pres-counter');
     if (counter) {
       counter.textContent = idx >= 0 ? `${idx + 1} / ${sequence.length}` : '1 / 1';

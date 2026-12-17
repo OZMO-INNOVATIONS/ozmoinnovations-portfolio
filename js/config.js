@@ -18,6 +18,7 @@ export const PROJECT_CATEGORIES = [
   'Builders & Real Estate',
   'Hospital & Healthcare',
   'Gym & Fitness',
+  'Toys & Retail',
   'Other',
 ];
 
@@ -36,6 +37,7 @@ export const STAFF_FILTER_CATEGORIES = [
   { key: 'Builders & Real Estate', label: 'Builders & Real Estate' },
   { key: 'Hospital & Healthcare', label: 'Hospital & Healthcare' },
   { key: 'Gym & Fitness', label: 'Gym & Fitness' },
+  { key: 'Toys & Retail', label: 'Toys & Retail' },
 ];
 
 export const PROJECT_STATUSES = [

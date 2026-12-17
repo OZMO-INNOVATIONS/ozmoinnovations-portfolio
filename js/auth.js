@@ -160,7 +160,7 @@ export async function initLoginPage() {
     loginForm.classList.add('hidden');
     forgotForm?.classList.add('hidden');
     recoveryForm?.classList.remove('hidden');
-  } else if (isSupabaseConfigured()) {
+  } else {
     // Redirect already-authenticated active user straight to their workspace
     try {
       const { user, profile } = await fetchCurrentAuthProfile();

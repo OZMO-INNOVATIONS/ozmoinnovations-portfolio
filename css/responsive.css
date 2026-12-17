@@ -79,6 +79,14 @@
     grid-template-columns: 1fr;
   }
 
+  .cmd-trigger-btn {
+    display: none;
+  }
+
+  .project-list-card {
+    grid-template-columns: 1fr;
+  }
+
   .presentation-topbar {
     padding: 0 16px;
   }

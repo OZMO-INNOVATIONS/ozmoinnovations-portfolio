@@ -117,7 +117,7 @@ on conflict (slug) do nothing;
 -- 2. OZMO PRODUCT: EMEY CHAT
 insert into public.products (
   name, slug, tagline, description, features,
-  status, is_published, display_order
+  website_url, demo_url, status, is_published, display_order
 ) values (
   'EMEY CHAT',
   'emey-chat',
@@ -130,6 +130,8 @@ insert into public.products (
     'Team collaboration and agent assignment',
     'Real-time conversation visibility'
   ],
+  'https://emeychat.firebaseapp.com',
+  'https://emeychat.firebaseapp.com',
   'active',
   true,
   1
@@ -138,17 +140,23 @@ on conflict (slug) do nothing;
 
 -- 3. INITIAL KNOWN OZMO PROJECTS (Admin can update descriptions, media, and links)
 insert into public.projects (
-  title, slug, category, status, is_featured, is_published, display_order
+  title, slug, category, status, website_demo_url, is_featured, is_published, display_order
 ) values
-  ('AMA Garage', 'ama-garage', 'Mobile Application', 'completed', true, true, 1),
-  ('Aigon Arts', 'aigon-arts', 'Web Application', 'completed', true, true, 2),
-  ('KL16 Garage', 'kl16-garage', 'Website Development', 'completed', false, true, 3),
-  ('OZMO Elevate Academy', 'ozmo-elevate-academy', 'Website Development', 'completed', true, true, 4),
-  ('Prime Go Drive', 'prime-go-drive', 'Website Development', 'completed', false, true, 5),
-  ('Ayyayyo', 'ayyayyo', 'Digital Marketing', 'completed', false, true, 6),
-  ('NBI', 'nbi', 'Web Application', 'ongoing', false, true, 7),
-  ('Meenkari', 'meenkari', 'Mobile Application', 'ongoing', false, true, 8),
-  ('Emey Chat', 'emey-chat-project', 'AI Automation', 'ongoing', true, true, 9),
-  ('Sync', 'sync', 'Custom Software', 'ongoing', false, true, 10),
-  ('Bhoomirealestate', 'bhoomirealestate', 'Web Application', 'ongoing', false, true, 11)
+  ('VELA Boutique', 'vela-boutique', 'Boutique & Fashion', 'completed', 'https://demo-vela-boutique-z88d.vercel.app', true, true, 1),
+  ('Noolu Boutique', 'noolu-boutique', 'Boutique & Fashion', 'completed', 'https://noolu-boutique-web.vercel.app', true, true, 2),
+  ('Prime Go Drive', 'prime-go-drive', 'Website Development', 'completed', 'https://www.primegodrive.com', true, true, 3),
+  ('KL16 Garage', 'kl16-garage', 'Website Development', 'completed', 'https://www.kl16garage.com', true, true, 4),
+  ('City Dental Clinic', 'city-dental-clinic', 'Hospital & Healthcare', 'completed', 'https://dental-clinic-demo-weld-two.vercel.app', true, true, 5),
+  ('Plutoz Gaming', 'plutoz-gaming', 'Website Development', 'completed', 'https://pluto-gaming-website.vercel.app', true, true, 6),
+  ('OZMO Elevate Academy', 'ozmo-elevate-academy', 'School & Education', 'completed', 'https://www.ozmoelevate.com', true, true, 7),
+  ('Emey Chat', 'emey-chat-project', 'AI Automation', 'ongoing', 'https://emeychat.firebaseapp.com', true, true, 8),
+  ('PageRent Book Rental', 'pagerent-book-rental', 'Web Application', 'completed', 'https://book-rental-demo-web.vercel.app', true, true, 9),
+  ('NBI — Notice Board India', 'nbi', 'School & Education', 'ongoing', 'https://notice-board-india.firebaseapp.com', true, true, 10),
+  ('ToyDay Toys Store', 'toyday-toys-store', 'Toys & Retail', 'completed', 'https://toyday-web.vercel.app', true, true, 11),
+  ('AMA Garage', 'ama-garage', 'Mobile Application', 'completed', null, false, true, 12),
+  ('Aigon Arts', 'aigon-arts', 'Web Application', 'completed', null, false, true, 13),
+  ('Ayyayyo', 'ayyayyo', 'Digital Marketing', 'completed', null, false, true, 14),
+  ('Meenkari', 'meenkari', 'Mobile Application', 'ongoing', null, false, true, 15),
+  ('Sync', 'sync', 'Custom Software', 'ongoing', null, false, true, 16),
+  ('Bhoomirealestate', 'bhoomirealestate', 'Builders & Real Estate', 'ongoing', null, false, true, 17)
 on conflict (slug) do nothing;

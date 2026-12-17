@@ -147,6 +147,7 @@ create table if not exists public.projects (
       'Builders & Real Estate',
       'Hospital & Healthcare',
       'Gym & Fitness',
+      'Toys & Retail',
       'Other'
     )
   ),

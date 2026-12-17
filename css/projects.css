@@ -71,9 +71,47 @@
 }
 
 .project-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-md);
   border-color: var(--color-border-strong);
+}
+
+.project-browser-bar {
+  height: 26px;
+  padding: 0 10px;
+  background: #F4F5F7;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.browser-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.browser-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #D4D4D8;
+}
+
+.browser-domain {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-secondary);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 1px 8px;
+  max-width: 72%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .project-card-media {
@@ -82,17 +120,102 @@
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
   overflow: hidden;
+  display: block;
 }
 
 .project-card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   transition: transform var(--transition-slow);
 }
 
 .project-card:hover .project-card-media img {
   transform: scale(1.03);
+}
+
+.project-card-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.project-card-badges .badge {
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(20, 20, 20, 0.12);
+}
+
+/* Sales Discovery Hero Banner */
+.sales-hero-banner {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 24px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  overflow: hidden;
+}
+
+.sales-hero-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 240px;
+  height: 100%;
+  background: radial-gradient(circle at 85% 25%, rgba(43, 238, 52, 0.14), transparent 65%);
+  pointer-events: none;
+}
+
+/* List View Mode for Staff Library */
+.projects-list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-list-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.project-list-card:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-border-strong);
+}
+
+.project-list-thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.project-list-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .project-media-placeholder {
@@ -106,18 +229,6 @@
   color: var(--color-text-muted);
   font-size: var(--text-xs);
   background: linear-gradient(135deg, #F7F8FA 0%, #EFF1F5 100%);
-}
-
-.project-card-badges {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  pointer-events: none;
 }
 
 .project-card-body {
@@ -314,6 +425,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
 }
 
 .details-hero-body {

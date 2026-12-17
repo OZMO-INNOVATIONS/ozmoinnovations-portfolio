@@ -24,6 +24,7 @@ import { fetchServices, fetchServiceWithProjects } from './services.js';
 import { fetchProducts } from './products.js';
 import { fetchStaffRecentViews, logActivity } from './analytics.js';
 import { resolveImageUrls } from './storage.js';
+import { bindGlobalCommandPalette } from './command-palette.js';
 
 let currentUser = null;
 let currentProfile = null;
@@ -35,8 +36,18 @@ const libraryState = {
   search: '',
   category: 'all',
   status: 'all',
-  sort: 'featured',
+  sort: 'order',
+  viewMode: 'grid', // 'grid' | 'list'
 };
+
+function getHostname(url) {
+  if (!url) return '';
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
 
 export async function initStaffApp() {
   const authResult = await requireAuth({ allowedRoles: ['staff', 'admin'] });
@@ -47,6 +58,7 @@ export async function initStaffApp() {
 
   bindMobileSidebar();
   hydrateUserUI();
+  bindGlobalCommandPalette({ isAdmin: isAdminRole(currentProfile) });
 
   if (isAdminRole(currentProfile)) {
     document.getElementById('staff-admin-return')?.classList.remove('hidden');
@@ -69,6 +81,9 @@ export async function initStaffApp() {
     if (ok) await signOut();
   });
 
+  // Hydrate category counts in sidebar asynchronously
+  hydrateSidebarCounts();
+
   const params = new URLSearchParams(window.location.search);
   const section = params.get('section');
   const category = params.get('category') || 'all';
@@ -81,6 +96,31 @@ export async function initStaffApp() {
     await navigateStaffSection('projects', category);
   } else {
     await navigateStaffSection('dashboard');
+  }
+}
+
+async function hydrateSidebarCounts() {
+  try {
+    const res = await fetchProjects({ publishedOnly: true, page: 1, pageSize: 200 });
+    const counts = {};
+    res.projects.forEach((p) => {
+      counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+
+    document.querySelectorAll('.nav-item[data-staff-nav="projects"]').forEach((btn) => {
+      const cat = btn.dataset.category || 'all';
+      const count = cat === 'all' ? res.total : counts[cat] || 0;
+      if (count > 0 && !btn.querySelector('.nav-count')) {
+        const badge = document.createElement('span');
+        badge.className = 'nav-count';
+        badge.textContent = String(count);
+        const ind = btn.querySelector('.nav-indicator');
+        if (ind) btn.insertBefore(badge, ind);
+        else btn.appendChild(badge);
+      }
+    });
+  } catch {
+    // Non-blocking
   }
 }
 
@@ -123,8 +163,54 @@ export async function navigateStaffSection(section, category = 'all') {
 
 function renderProjectCard(project) {
   const hasDemo = Boolean(project.website_demo_url);
+  const host = getHostname(project.website_demo_url);
+
+  if (libraryState.viewMode === 'list' && currentSection === 'projects') {
+    return `
+      <article class="project-list-card">
+        <a href="project-details.html?id=${project.id}" class="project-list-thumb" aria-label="View ${escapeHtml(project.title)}">
+          ${
+            project.thumbnail_url
+              ? `<img src="${escapeHtml(project.thumbnail_url)}" alt="${escapeHtml(project.title)}" loading="lazy">`
+              : `<div class="project-media-placeholder"><i data-lucide="layers"></i></div>`
+          }
+        </a>
+        <div style="min-width:0;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-neutral">${escapeHtml(project.category)}</span>
+            ${renderStatusBadge(project.status)}
+            ${project.is_featured ? '<span class="badge badge-featured">Featured</span>' : ''}
+            ${host ? `<span class="font-mono text-muted" style="font-size:0.72rem;">${escapeHtml(host)}</span>` : ''}
+          </div>
+          <a href="project-details.html?id=${project.id}" class="project-card-title">${escapeHtml(project.title)}</a>
+          <p class="project-card-desc line-clamp-2">${escapeHtml(project.short_description || `${project.category} solution by OZMO Innovations.`)}</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <a href="project-details.html?id=${project.id}" class="btn btn-secondary btn-sm"><i data-lucide="eye"></i> Details</a>
+          <a href="presentation.html?id=${project.id}" class="btn btn-primary btn-sm"><i data-lucide="presentation"></i> Present</a>
+          ${
+            hasDemo
+              ? `<a href="${escapeHtml(project.website_demo_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" data-demo-track="${project.id}" data-label="${escapeHtml(project.title)}"><i data-lucide="external-link"></i> Live Demo</a>`
+              : ''
+          }
+        </div>
+      </article>
+    `;
+  }
+
   return `
     <article class="project-card">
+      ${
+        hasDemo
+          ? `<div class="project-browser-bar">
+               <span class="browser-dots"><span></span><span></span><span></span></span>
+               <span class="browser-domain">${escapeHtml(host)}</span>
+               <button type="button" class="btn btn-ghost btn-icon" style="width:20px;height:20px;" data-copy-demo="${escapeHtml(project.website_demo_url)}" title="Copy Live Demo URL">
+                 <i data-lucide="copy" style="width:11px;height:11px;"></i>
+               </button>
+             </div>`
+          : ''
+      }
       <a href="project-details.html?id=${project.id}" class="project-card-media" aria-label="View ${escapeHtml(project.title)}">
         ${
           project.thumbnail_url
@@ -141,7 +227,7 @@ function renderProjectCard(project) {
       </a>
       <div class="project-card-body">
         <div class="project-card-meta">
-          <span class="truncate">${escapeHtml(project.category)}</span>
+          <span class="truncate" style="font-weight:500;">${escapeHtml(project.category)}</span>
           ${project.client_name ? `<span class="truncate">${escapeHtml(project.client_name)}</span>` : ''}
         </div>
         <a href="project-details.html?id=${project.id}" class="project-card-title">${escapeHtml(project.title)}</a>
@@ -173,7 +259,7 @@ function renderProjectCard(project) {
   `;
 }
 
-function bindDemoTracking(container) {
+function bindCardActions(container) {
   container.querySelectorAll('[data-demo-track]').forEach((el) => {
     el.addEventListener('click', () => {
       logActivity({
@@ -181,6 +267,20 @@ function bindDemoTracking(container) {
         projectId: el.dataset.demoTrack,
         targetLabel: el.dataset.label,
       });
+    });
+  });
+
+  container.querySelectorAll('[data-copy-demo]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const url = btn.dataset.copyDemo;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast({ title: 'Demo URL copied', message: url, type: 'success' });
+      } catch {
+        showToast({ title: 'Live Demo URL', message: url, type: 'info' });
+      }
     });
   });
 }
@@ -194,7 +294,7 @@ async function renderStaffDashboard() {
 
   try {
     const [featuredRes, newestRes, products, recentViews] = await Promise.all([
-      fetchProjects({ publishedOnly: true, featuredOnly: true, pageSize: 6, sort: 'order' }),
+      fetchProjects({ publishedOnly: true, featuredOnly: true, pageSize: 12, sort: 'order' }),
       fetchProjects({ publishedOnly: true, pageSize: 6, sort: 'newest' }),
       fetchProducts({ publishedOnly: true }),
       fetchStaffRecentViews(currentUser.id, 4),
@@ -205,15 +305,40 @@ async function renderStaffDashboard() {
       .filter((p, idx, arr) => p && p.is_published && arr.findIndex((x) => x?.id === p.id) === idx);
     const recentThumbs = await resolveImageUrls(recentProjects.map((p) => p.thumbnail_path).filter(Boolean));
 
+    const quickVerticals = [
+      { key: 'Boutique & Fashion', label: 'Boutique' },
+      { key: 'Website Development', label: 'Websites' },
+      { key: 'Hospital & Healthcare', label: 'Dental & Clinic' },
+      { key: 'School & Education', label: 'School & Academy' },
+      { key: 'AI Automation', label: 'AI Automation' },
+      { key: 'Toys & Retail', label: 'Toys Store' },
+      { key: 'Restaurant & Food', label: 'Restaurant' },
+      { key: 'Builders & Real Estate', label: 'Builders' },
+      { key: 'Gym & Fitness', label: 'Gym' },
+    ];
+
     root.innerHTML = `
-      <div class="section-header animate-fade-in">
-        <div>
+      <div class="sales-hero-banner animate-fade-in">
+        <div style="max-width:640px;">
+          <div style="display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:600;color:var(--color-accent-text);background:var(--color-accent-soft);padding:3px 10px;border-radius:9999px;margin-bottom:10px;">
+            <span class="badge-dot" style="background:var(--color-accent-text);"></span>
+            LIVE SALES SHOWCASE READY
+          </div>
           <h2 class="section-title">Welcome, ${escapeHtml(currentProfile.full_name.split(' ')[0])}</h2>
-          <p class="section-subtitle">Discover published OZMO projects, launch customer presentation mode, and showcase company capabilities.</p>
+          <p class="section-subtitle">Browse OZMO’s live websites, industry verticals, and AI platforms — open live demos in one click or present full-screen to clients.</p>
+          <div class="filter-pills" style="margin-top:14px;">
+            ${quickVerticals
+              .map(
+                (v) => `
+              <button type="button" class="filter-pill" data-hero-cat="${escapeHtml(v.key)}">${escapeHtml(v.label)}</button>
+            `
+              )
+              .join('')}
+          </div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary" id="st-go-services"><i data-lucide="layers"></i> Services</button>
-          <button type="button" class="btn btn-primary" id="st-go-library"><i data-lucide="layout-grid"></i> Browse All Projects</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1;">
+          <a href="presentation.html" class="btn btn-accent btn-lg"><i data-lucide="presentation"></i> Launch Presentation Deck</a>
+          <button type="button" class="btn btn-primary btn-lg" id="st-go-library"><i data-lucide="layout-grid"></i> All Projects (${featuredRes.total}+)</button>
         </div>
       </div>
 
@@ -221,9 +346,10 @@ async function renderStaffDashboard() {
         <div class="toolbar-filters">
           <div class="search-input-wrap">
             <i data-lucide="search"></i>
-            <input type="search" id="st-quick-search" class="form-control" placeholder="Search projects, clients, or technologies and press Enter...">
+            <input type="search" id="st-quick-search" class="form-control" placeholder="Search boutique, dental, school, toy store, car rental, or tech stack...">
           </div>
           <button type="button" class="btn btn-secondary" id="st-quick-search-btn">Search Library</button>
+          <button type="button" class="btn btn-ghost" id="st-go-services"><i data-lucide="layers"></i> Services</button>
         </div>
       </div>
 
@@ -232,10 +358,10 @@ async function renderStaffDashboard() {
           ? `<section style="display:flex;flex-direction:column;gap:14px;">
                <div class="section-header">
                  <div>
-                   <h3 style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;">Featured Projects</h3>
-                   <p class="text-secondary" style="font-size:0.8125rem;">Flagship OZMO case studies recommended for client meetings</p>
+                   <h3 style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;">Live Websites &amp; Featured Showcase</h3>
+                   <p class="text-secondary" style="font-size:0.8125rem;">Flagship OZMO live demos and industry case studies ready for sales meetings</p>
                  </div>
-                 <button type="button" class="btn btn-ghost btn-sm" id="st-see-all-featured">View all projects <i data-lucide="arrow-right"></i></button>
+                 <button type="button" class="btn btn-ghost btn-sm" id="st-see-all-featured">Browse full library <i data-lucide="arrow-right"></i></button>
                </div>
                <div class="projects-grid">
                  ${featuredRes.projects.map(renderProjectCard).join('')}
@@ -250,7 +376,7 @@ async function renderStaffDashboard() {
                <div class="section-header">
                  <div>
                    <h3 style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;">OZMO Proprietary Products</h3>
-                   <p class="text-secondary" style="font-size:0.8125rem;">In-house SaaS & AI platforms available to pitch</p>
+                   <p class="text-secondary" style="font-size:0.8125rem;">In-house SaaS &amp; AI platforms available to pitch</p>
                  </div>
                </div>
                <div class="projects-grid">
@@ -258,17 +384,24 @@ async function renderStaffDashboard() {
                    .map(
                      (pr) => `
                    <div class="project-card">
-                     <div class="project-card-body">
-                       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                         <span class="badge badge-featured">OZMO Product</span>
+                     <div class="project-card-media">
+                       ${
+                         pr.images?.[0]?.url
+                           ? `<img src="${escapeHtml(pr.images[0].url)}" alt="${escapeHtml(pr.name)}" loading="lazy">`
+                           : `<div class="project-media-placeholder"><i data-lucide="cpu" style="width:28px;height:28px;"></i><span>${escapeHtml(pr.name)}</span></div>`
+                       }
+                       <div class="project-card-badges">
                          ${renderStatusBadge(pr.status)}
+                         <span class="badge badge-featured">OZMO IP</span>
                        </div>
-                       <h4 class="project-card-title" style="margin-top:6px;">${escapeHtml(pr.name)}</h4>
+                     </div>
+                     <div class="project-card-body">
+                       <h4 class="project-card-title">${escapeHtml(pr.name)}</h4>
                        <p class="project-card-desc">${escapeHtml(pr.tagline || pr.description || '')}</p>
                        <div class="chip-list">${(pr.features || []).slice(0, 3).map((f) => `<span class="chip">${escapeHtml(f)}</span>`).join('')}</div>
                      </div>
                      <div class="project-card-actions">
-                       <a href="product-details.html?id=${pr.id}" class="btn btn-primary btn-sm"><i data-lucide="sparkles"></i> Open Product Showcase</a>
+                       <a href="product-details.html?id=${pr.id}" class="btn btn-primary btn-sm"><i data-lucide="sparkles"></i> Showcase</a>
                        ${
                          pr.demo_url
                            ? `<a href="${escapeHtml(pr.demo_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><i data-lucide="external-link"></i> Live Demo</a>`
@@ -339,8 +472,11 @@ async function renderStaffDashboard() {
     `;
 
     refreshIcons();
-    bindDemoTracking(root);
+    bindCardActions(root);
 
+    root.querySelectorAll('[data-hero-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => navigateStaffSection('projects', btn.dataset.heroCat));
+    });
     document.getElementById('st-go-services')?.addEventListener('click', () => navigateStaffSection('services'));
     document.getElementById('st-go-library')?.addEventListener('click', () => navigateStaffSection('projects', 'all'));
     document.getElementById('st-see-all-featured')?.addEventListener('click', () => navigateStaffSection('projects', 'all'));
@@ -364,7 +500,7 @@ async function renderStaffDashboard() {
 }
 
 /* ==========================================================================
-   2. STAFF PROJECT LIBRARY (SEARCH, FILTERS, SORT, PAGINATION)
+   2. STAFF PROJECT LIBRARY (SEARCH, FILTERS, SORT, GRID/LIST, PAGINATION)
    ========================================================================== */
 async function renderStaffProjectLibrary() {
   const root = document.getElementById('staff-view-root');
@@ -374,6 +510,14 @@ async function renderStaffProjectLibrary() {
       <div>
         <h2 class="section-title">${libraryState.category === 'all' ? 'Project Library' : escapeHtml(libraryState.category)}</h2>
         <p class="section-subtitle">Browse published OZMO Innovations projects, inspect details, or launch full-screen customer presentation mode.</p>
+      </div>
+      <div style="display:flex;gap:6px;background:var(--color-white);border:1px solid var(--color-border);padding:3px;border-radius:var(--radius-sm);">
+        <button type="button" class="btn btn-sm ${libraryState.viewMode === 'grid' ? 'btn-primary' : 'btn-ghost'}" id="lib-view-grid" title="Grid View">
+          <i data-lucide="layout-grid"></i> Grid
+        </button>
+        <button type="button" class="btn btn-sm ${libraryState.viewMode === 'list' ? 'btn-primary' : 'btn-ghost'}" id="lib-view-list" title="List View">
+          <i data-lucide="list"></i> List
+        </button>
       </div>
     </div>
 
@@ -389,10 +533,10 @@ async function renderStaffProjectLibrary() {
           <option value="ongoing" ${libraryState.status === 'ongoing' ? 'selected' : ''}>Ongoing</option>
         </select>
         <select id="lib-sort" class="form-control" style="width:auto;min-width:155px;">
+          <option value="order" ${libraryState.sort === 'order' ? 'selected' : ''}>Curated Order</option>
           <option value="featured" ${libraryState.sort === 'featured' ? 'selected' : ''}>Featured First</option>
           <option value="newest" ${libraryState.sort === 'newest' ? 'selected' : ''}>Newest Added</option>
           <option value="alpha" ${libraryState.sort === 'alpha' ? 'selected' : ''}>Alphabetical (A–Z)</option>
-          <option value="order" ${libraryState.sort === 'order' ? 'selected' : ''}>Curated Order</option>
         </select>
       </div>
       <div class="filter-pills" style="width:100%;">
@@ -411,13 +555,22 @@ async function renderStaffProjectLibrary() {
 
   refreshIcons();
 
+  document.getElementById('lib-view-grid')?.addEventListener('click', () => {
+    libraryState.viewMode = 'grid';
+    renderStaffProjectLibrary();
+  });
+  document.getElementById('lib-view-list')?.addEventListener('click', () => {
+    libraryState.viewMode = 'list';
+    renderStaffProjectLibrary();
+  });
+
   document.getElementById('lib-search')?.addEventListener(
     'input',
     debounce((e) => {
       libraryState.search = e.target.value;
       libraryState.page = 1;
       loadStaffProjectsGrid();
-    }, 260)
+    }, 220)
   );
 
   document.getElementById('lib-status')?.addEventListener('change', (e) => {
@@ -459,7 +612,6 @@ async function loadStaffProjectsGrid() {
       sort: libraryState.sort,
     });
 
-    // Optional technology text match enhancement if user searches a tech keyword
     let items = res.projects;
     const q = libraryState.search.trim().toLowerCase();
     if (q && items.length === 0) {
@@ -497,8 +649,9 @@ async function loadStaffProjectsGrid() {
       return;
     }
 
+    const containerClass = libraryState.viewMode === 'list' ? 'projects-list-view' : 'projects-grid';
     wrap.innerHTML = `
-      <div class="projects-grid">
+      <div class="${containerClass}">
         ${items.map(renderProjectCard).join('')}
       </div>
       <div class="pagination-bar">
@@ -511,7 +664,7 @@ async function loadStaffProjectsGrid() {
     `;
 
     refreshIcons();
-    bindDemoTracking(wrap);
+    bindCardActions(wrap);
 
     document.getElementById('lib-prev')?.addEventListener('click', () => {
       if (libraryState.page > 1) {
@@ -568,7 +721,7 @@ async function renderStaffServices() {
                   <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-between;">
                     <span class="text-secondary" style="font-size:0.75rem;">${s.related_projects?.length || 0} related projects</span>
                     <button type="button" class="btn btn-primary btn-sm" data-open-service="${s.id}">
-                      Explore & Show Projects
+                      Explore &amp; Show Projects
                     </button>
                   </div>
                 </div>
@@ -611,7 +764,7 @@ async function renderStaffServices() {
                 ${
                   service.technologies?.length
                     ? `<div>
-                         <div class="form-label" style="margin-bottom:8px;">Technologies & Tools</div>
+                         <div class="form-label" style="margin-bottom:8px;">Technologies &amp; Tools</div>
                          <div class="chip-list">${service.technologies.map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join('')}</div>
                        </div>`
                     : ''
@@ -638,7 +791,12 @@ async function renderStaffServices() {
                               </div>
                               <div style="display:flex;gap:6px;">
                                 <a href="project-details.html?id=${p.id}" class="btn btn-secondary btn-sm">Details</a>
-                                <a href="presentation.html?id=${p.id}" class="btn btn-accent btn-sm">Present</a>
+                                <a href="presentation.html?id=${p.id}" class="btn btn-primary btn-sm">Present</a>
+                                ${
+                                  p.website_demo_url
+                                    ? `<a href="${escapeHtml(p.website_demo_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><i data-lucide="external-link"></i> Demo</a>`
+                                    : ''
+                                }
                               </div>
                             </div>
                           `

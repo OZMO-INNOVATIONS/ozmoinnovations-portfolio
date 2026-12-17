@@ -72,39 +72,21 @@
           <p class="auth-card-subtitle">Authorized Admin and BDE / Sales staff credentials required.</p>
         </div>
 
-        <div id="supabase-config-banner" class="config-banner hidden" style="margin-bottom:16px;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:flex-start;gap:10px;">
-            <i data-lucide="sparkles" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
-            <div>
-              <strong>UI Design Preview Ready:</strong> Supabase credentials in <code>js/env.js</code> are not added yet. Preview the complete design &amp; flows below, or connect Supabase anytime.
-            </div>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;width:100%;">
-            <a href="admin.html?previewRole=admin" class="btn btn-primary btn-sm">
-              <i data-lucide="shield"></i> Preview Admin Portal
-            </a>
-            <a href="staff.html?previewRole=staff" class="btn btn-accent btn-sm">
-              <i data-lucide="layout-grid"></i> Preview Staff / BDE Portal
-            </a>
-            <a href="presentation.html?id=proj-ama-garage&previewRole=staff" class="btn btn-secondary btn-sm">
-              <i data-lucide="presentation"></i> Presentation Mode
-            </a>
-          </div>
-        </div>
+        <div id="supabase-config-banner" class="hidden"></div>
 
         <div id="auth-alert-box" class="hidden" style="margin-bottom:16px;"></div>
 
         <!-- Login Form -->
-        <form id="login-form" class="auth-form" novalidate>
+        <form id="login-form" class="auth-form" autocomplete="off" novalidate>
           <div class="form-group">
             <label class="form-label" for="login-email">Work Email</label>
-            <input type="email" id="login-email" class="form-control" autocomplete="email" placeholder="name@ozmoinnovations.com" required>
+            <input type="email" id="login-email" class="form-control" autocomplete="off" value="" placeholder="Enter your work email" required>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="login-password">Password</label>
             <div class="password-field-wrap">
-              <input type="password" id="login-password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required>
+              <input type="password" id="login-password" class="form-control" autocomplete="new-password" value="" placeholder="Enter your password" required>
               <button type="button" class="password-toggle-btn" id="toggle-password-btn" aria-label="Show or hide password">
                 <i data-lucide="eye" style="width:16px;height:16px;"></i>
               </button>
