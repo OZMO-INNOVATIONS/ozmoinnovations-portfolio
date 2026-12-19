@@ -45,9 +45,14 @@
 
   .dashboard-grid,
   .details-columns,
+  .quotation-workspace,
   .presentation-hero-header,
   .presentation-narrative-grid {
     grid-template-columns: 1fr;
+  }
+
+  .qt-paper-wrap {
+    position: static;
   }
 
   .presentation-cta-panel {

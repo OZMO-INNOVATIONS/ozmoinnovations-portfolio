@@ -18,6 +18,7 @@ export const PROJECT_CATEGORIES = [
   'Builders & Real Estate',
   'Hospital & Healthcare',
   'Gym & Fitness',
+  'Salon & Wellness',
   'Toys & Retail',
   'Other',
 ];
@@ -37,8 +38,18 @@ export const STAFF_FILTER_CATEGORIES = [
   { key: 'Builders & Real Estate', label: 'Builders & Real Estate' },
   { key: 'Hospital & Healthcare', label: 'Hospital & Healthcare' },
   { key: 'Gym & Fitness', label: 'Gym & Fitness' },
+  { key: 'Salon & Wellness', label: 'Salon & Wellness' },
   { key: 'Toys & Retail', label: 'Toys & Retail' },
 ];
+
+export const OZMO_CONTACT = {
+  company: 'OZMO Innovations',
+  tagline: 'Software Development, Websites, Mobile Apps & AI Automation',
+  email: 'hello@ozmoinnovations.com',
+  phone: '+91 7012160065',
+  rawPhone: '7012160065',
+  website: 'https://www.ozmoinnovations.com',
+};
 
 export const PROJECT_STATUSES = [
   { value: 'completed', label: 'Completed' },

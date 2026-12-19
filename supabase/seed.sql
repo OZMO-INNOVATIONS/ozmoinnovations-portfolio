@@ -153,10 +153,13 @@ insert into public.projects (
   ('PageRent Book Rental', 'pagerent-book-rental', 'Web Application', 'completed', 'https://book-rental-demo-web.vercel.app', true, true, 9),
   ('NBI — Notice Board India', 'nbi', 'School & Education', 'ongoing', 'https://notice-board-india.firebaseapp.com', true, true, 10),
   ('ToyDay Toys Store', 'toyday-toys-store', 'Toys & Retail', 'completed', 'https://toyday-web.vercel.app', true, true, 11),
-  ('AMA Garage', 'ama-garage', 'Mobile Application', 'completed', null, false, true, 12),
-  ('Aigon Arts', 'aigon-arts', 'Web Application', 'completed', null, false, true, 13),
-  ('Ayyayyo', 'ayyayyo', 'Digital Marketing', 'completed', null, false, true, 14),
-  ('Meenkari', 'meenkari', 'Mobile Application', 'ongoing', null, false, true, 15),
-  ('Sync', 'sync', 'Custom Software', 'ongoing', null, false, true, 16),
-  ('Bhoomirealestate', 'bhoomirealestate', 'Builders & Real Estate', 'ongoing', null, false, true, 17)
+  ('Raigon Arts', 'raigon-arts', 'Website Development', 'completed', 'https://raigonart.com', true, true, 12),
+  ('Irani Restaurant', 'irani-restaurant', 'Restaurant & Food', 'completed', 'https://restaurant-web-three-rho.vercel.app', true, true, 13),
+  ('Cutting Bro Unisex Salon', 'cutting-bro-salon', 'Salon & Wellness', 'completed', 'https://salon-web-ecru-alpha.vercel.app', true, true, 14),
+  ('Vyron Fitness Gym', 'vyron-gym', 'Gym & Fitness', 'completed', 'https://vyron-gym-alpha.vercel.app', true, true, 15),
+  ('AMA Garage', 'ama-garage', 'Mobile Application', 'completed', null, false, true, 16),
+  ('Ayyayyo', 'ayyayyo', 'Digital Marketing', 'completed', null, false, true, 17),
+  ('Meenkari', 'meenkari', 'Mobile Application', 'ongoing', null, false, true, 18),
+  ('Sync', 'sync', 'Custom Software', 'ongoing', null, false, true, 19),
+  ('Bhoomirealestate', 'bhoomirealestate', 'Builders & Real Estate', 'ongoing', null, false, true, 20)
 on conflict (slug) do nothing;

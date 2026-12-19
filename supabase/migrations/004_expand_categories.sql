@@ -22,6 +22,7 @@ alter table public.projects
       'Builders & Real Estate',
       'Hospital & Healthcare',
       'Gym & Fitness',
+      'Salon & Wellness',
       'Toys & Retail',
       'Other'
     )

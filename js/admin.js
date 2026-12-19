@@ -62,6 +62,7 @@ import {
   saveProduct,
 } from './products.js';
 import { bindGlobalCommandPalette } from './command-palette.js';
+import { renderQuotationsView } from './quotations.js';
 
 let currentUser = null;
 let currentProfile = null;
@@ -85,6 +86,7 @@ const viewTitles = {
   'add-project': 'Add New Project',
   services: 'Company Services',
   products: 'OZMO Products',
+  quotations: 'Client Quotations',
   staff: 'Staff Management',
   analytics: 'Activity & Analytics',
   settings: 'Platform Settings',
@@ -167,6 +169,8 @@ export async function navigateAdminView(view, param = null) {
       return renderServicesView();
     case 'products':
       return renderProductsView();
+    case 'quotations':
+      return renderQuotationsView(getViewContainer(), { currentUser, currentProfile });
     case 'staff':
       return renderStaffView();
     case 'analytics':
